@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corrida Star Bem</title>
+<meta name="description" content="Projeto de circuito gratuito de corrida de rua em Almirante Tamandaré, Piraquara e Curitiba.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06313a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2306313a'/%3E%3Cpath d='M16 5l3.3 7.2 7.7.9-5.700 5.300 1.500 7.700L16 22.300 9.200 26.100l1.500-7.700L5 13.100l7.700-.9z' fill='%23ffc400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="fundo" aria-hidden="true">
+  <video id="video" poster="img/fundo.jpg" muted loop playsinline preload="metadata"><source src="video/fundo.mp4" type="video/mp4"></video>
+</div>
+
+<header class="topo">
+  <a class="marca" href="#projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500l3.100 7 7.400.8-5.500 5.100 1.500 7.500L12 18.200 5.500 21.900 7 14.400 1.500 9.300l7.400-.8z"/></svg>Corrida Star Bem</a>
+  <nav aria-label="Páginas do site">
+    <a href="#projeto">O projeto</a>
+    <a href="#inscricoes">Inscrições</a>
+    <a href="#fotos">Procure sua foto</a>
+    <a href="#informacoes">Informações</a>
+  </nav>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+<!-- ===================== O PROJETO ===================== -->
+<div class="pagina" id="p-projeto">
+  <section class="abertura">
+    <h1>Corrida Star Bem</h1>
+    <p>Um circuito gratuito de corrida de rua, com três etapas em Curitiba e região. Para quem já corre e para quem vai correr pela primeira vez.</p>
+    <div class="acoes"><a class="botao" href="#inscricoes">Fazer inscrição</a><a class="botao vazado" href="#informacoes">Ver informações</a></div>
+  </section>
+
+  <section class="painel">
+    <div class="miolo dupla">
+      <h2>Qual é o objetivo</h2>
+      <div class="texto">
+        <p class="grande">Ampliar o acesso de jovens e adultos à caminhada e à corrida, com inclusão social e segurança.</p>
+        <p>A corrida de rua cresce no país, mas a inscrição paga, a distância e a falta de orientação afastam quem tem menor renda. O projeto responde às três barreiras.</p>
+        <dl class="barreiras">
+          <div><dt>Inscrição paga</dt><dd>Inscrição, kit, hidratação e treinos sem nenhum custo.</dd></div>
+          <div><dt>Distância</dt><dd>Dez ônibus por etapa, com saída das comunidades atendidas.</dd></div>
+          <div><dt>Falta de orientação</dt><dd>Seis treinos abertos com profissional de educação física, dois antes de cada etapa.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre-video" aria-labelledby="t-etapas">
+    <div class="miolo">
+      <h2 id="t-etapas">Três etapas em 2028</h2>
+      <ol class="percurso" id="lista-etapas"></ol>
+      <p class="nota">Cidades e datas previstas. Dependem da aprovação do projeto e da autorização das prefeituras.</p>
+    </div>
+  </section>
+
+  <section class="painel">
+    <div class="miolo dupla">
+      <h2>Para quem são as 6.000 vagas</h2>
+      <div class="texto">
+        <table class="vagas">
+          <thead><tr><th scope="col">Grupo</th><th scope="col">Por etapa</th><th scope="col">No circuito</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Famílias no CadÚnico e comunidades vulneráveis</th><td>1.000</td><td>3.000</td></tr>
+            <tr><th scope="row">Público geral, por ordem de inscrição</th><td>800</td><td>2.400</td></tr>
+            <tr><th scope="row">Pessoas com deficiência e pessoas idosas</th><td>200</td><td>600</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td>2.000</td><td>6.000</td></tr></tfoot>
+        </table>
+        <p>Cada etapa terá corrida de 5 km, com 900 vagas, corrida de 10 km, com 500, e caminhada de 3 km, com 600.</p>
+      </div>
+    </div>
+    <div class="miolo faixa-fotos">
+      <img src="img/juntos.jpg" alt="Três pessoas correndo juntas e sorrindo em um parque" loading="lazy" width="1200" height="800">
+      <img src="img/treino.jpg" alt="Grupo se aquecendo em um treino ao ar livre" loading="lazy" width="1200" height="800">
+    </div>
+  </section>
+</div>
+
+<!-- ===================== INSCRIÇÕES ===================== -->
+<div class="pagina" id="p-inscricoes">
+  <section class="cabeca"><h1>Inscrições</h1><p>Gratuitas, para 5 km e 10 km. Enquanto você preenche, seu número de peito vai sendo montado.</p></section>
+  <section class="painel">
+    <div class="miolo">
+      <p class="aviso" id="aviso-demo"><strong>Versão de demonstração.</strong> As inscrições ainda não estão abertas. Use dados fictícios: nada é enviado para a organização, e só um resumo fica salvo neste aparelho.</p>
+      <div class="inscricao">
+        <form id="form" novalidate>
+          <div id="erros" class="erros" role="alert" tabindex="-1" hidden></div>
+
+          <fieldset><legend>Sua prova</legend>
+            <div class="campo inteiro"><label for="etapa">Etapa</label><select id="etapa" name="etapa" required></select></div>
+            <div class="campo inteiro" role="radiogroup" aria-labelledby="l-dist"><span class="rotulo" id="l-dist">Distância</span><div class="opcoes" id="distancias"></div><p class="ajuda">A caminhada de 3 km faz parte do projeto, mas ainda não está neste formulário.</p></div>
+          </fieldset>
+
+          <fieldset><legend>Seus dados</legend>
+            <div class="campo inteiro"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" maxlength="80" required></div>
+            <div class="campo"><label for="nascimento">Data de nascimento</label><input id="nascimento" name="nascimento" type="date" autocomplete="bday" required></div>
+            <div class="campo"><span class="rotulo">Idade e faixa etária</span><output id="faixa" for="nascimento">Preencha a data de nascimento</output></div>
+            <div class="campo"><label for="sexo">Sexo</label><select id="sexo" name="sexo" required aria-describedby="a-sexo"><option value="">Escolha</option><option>Feminino</option><option>Masculino</option></select><p class="ajuda" id="a-sexo">Exigido pela Confederação Brasileira de Atletismo.</p></div>
+            <div class="campo"><label for="documento">CPF ou RG</label><input id="documento" name="documento" maxlength="20" autocomplete="off" required aria-describedby="a-doc"><p class="ajuda" id="a-doc">Na demonstração, digite 000. Este campo não é salvo.</p></div>
+            <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="100" required></div>
+            <div class="campo"><label for="celular">Celular com DDD</label><input id="celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="16" placeholder="(41) 90000-0000" required></div>
+            <div class="campo"><label for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2" maxlength="60" required></div>
+            <div class="campo"><label for="camiseta">Tamanho da camiseta</label><select id="camiseta" name="camiseta" required><option value="">Escolha</option><option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>XG</option></select></div>
+          </fieldset>
+
+          <fieldset id="responsavel" hidden disabled><legend>Responsável legal</legend>
+            <p class="inteiro">Quem tem menos de 18 anos precisa da autorização de um responsável.</p>
+            <div class="campo"><label for="resp-nome">Nome do responsável</label><input id="resp-nome" name="respNome" maxlength="80" required></div>
+            <div class="campo"><label for="resp-cel">Celular do responsável</label><input id="resp-cel" name="respCelular" type="tel" inputmode="tel" maxlength="16" required></div>
+            <label class="marcar inteiro"><input type="checkbox" name="respAutoriza" id="resp-autoriza" required><span>Sou responsável legal por esta pessoa e autorizo a participação dela.</span></label>
+          </fieldset>
+
+          <fieldset><legend>Segurança e acessibilidade</legend>
+            <div class="campo"><label for="emerg-nome">Contato de emergência</label><input id="emerg-nome" name="emergNome" maxlength="80" required></div>
+            <div class="campo"><label for="emerg-cel">Celular do contato</label><input id="emerg-cel" name="emergCelular" type="tel" inputmode="tel" maxlength="16" required></div>
+            <div class="campo inteiro"><label for="apoio">Precisa de algum apoio para participar?</label><select id="apoio" name="apoio"><option>Não preciso</option><option>Atleta-guia</option><option>Triciclo com condutor</option><option>Intérprete de Libras</option><option>Rampa ou acesso próximo à arena</option><option>Outro apoio</option></select></div>
+          </fieldset>
+
+          <fieldset><legend>Termos</legend>
+            <details class="inteiro termo"><summary>Ler o termo de participação</summary><div>
+              <p>Minuta, sujeita à revisão jurídica da entidade responsável.</p>
+              <ol>
+                <li>Participo por vontade própria e as informações que forneci são verdadeiras.</li>
+                <li>Declaro estar em condições de saúde para a distância escolhida. Fui orientado a procurar avaliação médica antes da prova.</li>
+                <li>Vou seguir o regulamento, a sinalização e as orientações da equipe de prova, da equipe médica e das autoridades de trânsito.</li>
+                <li>Autorizo o atendimento de urgência pela equipe médica do evento, se for necessário.</li>
+                <li>O número de peito e o chip são pessoais. Não vou repassá-los a outra pessoa.</li>
+                <li>A prova pode ser adiada, alterada ou cancelada por segurança, clima ou decisão das autoridades.</li>
+                <li>Meus dados serão usados para inscrição, segurança, seguro, resultados e prestação de contas do projeto.</li>
+              </ol></div></details>
+            <label class="marcar inteiro"><input type="checkbox" id="termo" name="termo" required><span>Li e aceito o termo de participação.</span></label>
+            <label class="marcar inteiro"><input type="checkbox" id="antidopagem" name="antidopagem" required><span>Declaro que não cumpro suspensão por violação das regras antidopagem.</span></label>
+            <div class="campo inteiro" role="radiogroup" aria-labelledby="l-img" aria-describedby="a-img">
+              <span class="rotulo" id="l-img">Você autoriza a organização a divulgar fotos e vídeos em que você aparece, nas redes sociais e nos sites do evento?</span>
+              <div class="opcoes"><label><input type="radio" name="imagem" id="imagem-sim" value="Sim" required><span>Sim, autorizo</span></label><label><input type="radio" name="imagem" value="Não" required><span>Não autorizo</span></label></div>
+              <p class="ajuda" id="a-img">A resposta não muda sua inscrição. A autorização é gratuita e pode ser retirada depois.</p>
+            </div>
+          </fieldset>
+          <button class="botao" type="submit">Confirmar inscrição</button>
+        </form>
+
+        <aside class="lado" aria-label="Seu número de peito">
+          <div class="peito" id="peito">
+            <i></i><i></i><i></i><i></i>
+            <div class="peito-topo"><span>Corrida Star Bem</span><span id="pt-dist">Distância</span></div>
+            <div class="peito-num" id="pt-num">0000</div>
+            <div class="peito-nome" id="pt-nome">Seu nome</div>
+            <div class="peito-pe"><span id="pt-etapa">Etapa</span><span id="pt-faixa">Faixa etária</span></div>
+          </div>
+          <div id="recibo" role="status" tabindex="-1"></div>
+        </aside>
+      </div>
+
+      <div id="registros" hidden>
+        <h2>Inscrições salvas neste aparelho</h2>
+        <div class="rolar" tabindex="0" role="region" aria-label="Tabela de inscrições"><table id="tab-reg"><thead><tr><th scope="col">Número</th><th scope="col">Nome</th><th scope="col">Distância</th><th scope="col">Faixa etária</th><th scope="col">Etapa</th><th scope="col">Divulgação de fotos</th></tr></thead><tbody></tbody></table></div>
+        <div class="acoes"><button class="botao claro" id="baixar" type="button">Baixar planilha</button><button class="botao claro" id="apagar" type="button">Apagar inscrições deste aparelho</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== FOTOS ===================== -->
+<div class="pagina" id="p-fotos">
+  <section class="cabeca"><h1>Procure sua foto</h1><p>Digite o número que estava no seu peito para ver as fotos em que você aparece.</p></section>
+  <section class="painel">
+    <div class="miolo">
+      <form id="busca" class="busca" role="search">
+        <div class="campo"><label for="b-num">Número de peito</label><input id="b-num" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Ex.: 5012"></div>
+        <div class="campo"><label for="b-etapa">Etapa</label><select id="b-etapa"><option value="">Todas</option></select></div>
+        <button class="botao" type="submit">Procurar fotos</button>
+      </form>
+      <p class="aviso"><strong>Fotos de exemplo.</strong> As imagens abaixo são de banco de imagens livre. As fotos do evento entrarão aqui depois de cada etapa. Para testar, procure o número <button type="button" class="link" data-num="5012">5012</button> ou <button type="button" class="link" data-num="1048">1048</button>.</p>
+      <p id="b-result" role="status"></p>
+      <ul class="galeria" id="galeria"></ul>
+    </div>
+  </section>
+</div>
+<dialog id="foto" aria-label="Foto ampliada"><img alt=""><div><p></p><a class="botao" download>Baixar foto</a><button class="botao claro" type="button">Fechar</button></div></dialog>
+
+<!-- ===================== INFORMAÇÕES ===================== -->
+<div class="pagina" id="p-informacoes">
+  <section class="cabeca"><h1>Informações</h1><p>O que você recebe, como será o dia da prova e as regras para participar.</p></section>
+  <section class="painel">
+    <div class="miolo">
+      <div class="dupla bloco"><h2>Dia da prova</h2><div class="texto">
+        <p>Horários de referência, a ajustar com cada prefeitura.</p>
+        <table class="horarios"><tbody>
+          <tr><th scope="row">6h</th><td>Abertura da arena, do posto médico e do atendimento</td></tr>
+          <tr><th scope="row">6h45</th><td>Aquecimento orientado</td></tr>
+          <tr><th scope="row">7h</th><td>Largada dos atletas com deficiência</td></tr>
+          <tr><th scope="row">7h05</th><td>Largada de 5 km e 10 km, por ritmo</td></tr>
+          <tr><th scope="row">7h20</th><td>Largada da caminhada de 3 km</td></tr>
+          <tr><th scope="row">9h</th><td>Premiação com troféus, sem prêmio em dinheiro</td></tr>
+          <tr><th scope="row">10h</th><td>Encerramento e reabertura das vias</td></tr>
+        </tbody></table></div></div>
+
+      <div class="dupla bloco"><h2>O que você recebe</h2><div class="texto"><ul>
+        <li>Camiseta em poliamida e sacochila</li><li>Número de peito com chip de cronometragem</li><li>Medalha para quem concluir a corrida ou a caminhada</li><li>Água no percurso e, na chegada, isotônico e frutas</li></ul></div></div>
+
+      <div class="dupla bloco"><h2>Segurança</h2><div class="texto"><ul>
+        <li>Diretor médico e posto médico equipado em cada etapa</li><li>No mínimo duas ambulâncias, uma delas UTI, com desfibrilador</li><li>Percurso fechado ao tráfego</li><li>Seguro de acidentes pessoais e de responsabilidade civil</li></ul></div></div>
+
+      <div class="dupla bloco"><h2>Acessibilidade</h2><div class="texto"><ul>
+        <li>Atletas-guia para pessoas com deficiência visual</li><li>Triciclos com condutores treinados</li><li>Intérprete de Libras no palco e no atendimento</li><li>Rampas, banheiros acessíveis e embarque próximo à arena</li></ul></div></div>
+
+      <div class="dupla bloco"><h2>Dúvidas</h2><div class="texto">
+        <details><summary>Quanto custa participar?</summary><p>Nada. Inscrição, kit, hidratação e treinos são gratuitos.</p></details>
+        <details><summary>Qual é a idade mínima?</summary><p id="idade-min"></p></details>
+        <details><summary>Como funcionam as vagas reservadas?</summary><p>Metade das vagas é indicada por CRAS, escolas públicas e associações de bairro. As vagas reservadas que sobrarem abrem ao público geral dez dias antes da prova.</p></details>
+        <details><summary>Não autorizei a divulgação da minha foto. Posso correr?</summary><p>Pode. A autorização de imagem é separada da inscrição.</p></details>
+        <details><summary>Como meus dados serão usados?</summary><p>Para inscrição, segurança, seguro, resultados e prestação de contas, conforme a Lei Geral de Proteção de Dados. Nesta demonstração, nenhum dado sai do seu aparelho.</p></details>
+        <details><summary>Com quem eu falo?</summary><p>O contato será publicado aqui quando a entidade responsável pelo projeto for definida.</p></details>
+      </div></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="miolo rodape">
+    <div><p class="grande">Lei de Incentivo ao Esporte</p><p id="situacao">Projeto em preparação, a ser apresentado ao Ministério do Esporte pela Lei de Incentivo ao Esporte (Lei Complementar nº 222/2025). Ainda não foi aprovado.</p></div>
+    <div class="selos" id="selos"><p>Espaço do selo da Lei de Incentivo ao Esporte</p><p>Espaço da marca do Ministério do Esporte e do Governo Federal</p></div>
+  </div>
+  <div class="miolo fim"><p>Corrida Star Bem. Fotos ilustrativas: Unsplash.</p><button type="button" class="link" id="pausar">Pausar vídeo de fundo</button></div>
+</footer>
+<script src="dados.js"></script><script src="app.js"></script>
+</body></html>
