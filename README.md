@@ -2,7 +2,7 @@
 
 Site de apresentação do projeto de circuito gratuito de corrida de rua, com três etapas previstas para 2028 em Almirante Tamandaré, Piraquara e Curitiba.
 
-Link: https://leandrormctba-volvo.github.io/corrida-star-bem/
+Link: https://corridastarbem.github.io/
 
 **É uma demonstração.** As inscrições não são enviadas a ninguém: só um resumo fica salvo no navegador de quem preencheu, sem documento, contatos ou data de nascimento.
 
