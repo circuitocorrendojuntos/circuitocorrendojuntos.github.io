@@ -1,4 +1,4 @@
-/* Petróleo e amarelo vêm da marca Star Bem; o saibro vem da pista. Letra única (Archivo), larga nos títulos e estreita no número de peito. */
+/* Petróleo e amarelo são as cores do circuito; o saibro vem da pista. Letra única (Archivo), larga nos títulos e estreita no número de peito. */
 :root{--petroleo:#06313a;--agua:#0f6f82;--amarelo:#ffc400;--saibro:#c94f3d;--papel:#fff;--nevoa:#e6eff0;--tinta:#12262c;--cinza:#4d6067;--linha:#bccdd0}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
@@ -28,8 +28,9 @@ nav a{padding:21px 14px 17px;border-bottom:4px solid transparent;font-weight:500
 nav a:hover{border-color:var(--agua)}nav a[aria-current]{border-color:var(--amarelo)}
 
 .abertura{color:#fff;min-height:calc(100svh - 68px);width:min(1160px,100% - 48px);margin:auto;display:flex;flex-direction:column;justify-content:flex-end;padding:64px 0 min(11vh,96px)}
-.abertura h1{font-size:clamp(2.9rem,10.4vw,8.4rem);font-stretch:125%;font-weight:900;line-height:.92;letter-spacing:-.035em;max-width:8ch}
+.abertura h1{font-size:clamp(2.7rem,8.6vw,7rem);font-stretch:125%;font-weight:900;line-height:.92;letter-spacing:-.035em;max-width:8ch}
 .abertura p{font-size:clamp(1.1rem,1.7vw,1.35rem);max-width:54ch;margin:28px 0 32px}
+.abertura .lema{font-size:clamp(1.25rem,2.4vw,1.9rem);font-weight:700;color:var(--amarelo);line-height:1.25;margin:24px 0 0}.abertura .lema+p{margin-top:12px}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
 .botao{display:inline-block;background:var(--amarelo);color:var(--tinta);border:2px solid var(--amarelo);border-radius:4px;padding:13px 24px;font-weight:700;text-decoration:none;cursor:pointer;line-height:1.3}
 .botao:hover{background:#ffd54a;border-color:#ffd54a}

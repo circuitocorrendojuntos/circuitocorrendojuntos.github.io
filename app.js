@@ -11,7 +11,7 @@ function abrir(foco) {
   const p = h || "projeto";
   PAGINAS.forEach(n => $("#p-" + n).hidden = n !== p);
   $$("nav a").forEach(a => a.hash === "#" + p ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  document.title = (p === "projeto" ? "" : $("#p-" + p + " h1").textContent + " | ") + "Corrida Star Bem";
+  document.title = (p === "projeto" ? "" : $("#p-" + p + " h1").textContent + " | ") + "Circuito Correndo Juntos";
   if (foco) { scrollTo({ top: 0, behavior: "instant" }); $("#conteudo").focus({ preventScroll: true }); }
 }
 addEventListener("hashchange", () => abrir(true));
@@ -36,7 +36,7 @@ DADOS.distancias.forEach((d, i) => $("#distancias").append(el("label", {}, el("i
 $("#idade-min").textContent = DADOS.distancias.map(d => `${d.idadeMinima} anos para ${d.km} km`).join(" e ") + `, completados até 31 de dezembro de ${DADOS.ano}. A regra será confirmada com a Confederação Brasileira de Atletismo antes da abertura das inscrições.`;
 
 /* ---------- Inscrição ---------- */
-const form = $("#form"), CHAVE = "corrida-star-bem";
+const form = $("#form"), CHAVE = "circuito-correndo-juntos";
 const hoje = new Date();
 $("#nascimento").max = [hoje.getFullYear(), String(hoje.getMonth() + 1).padStart(2, "0"), String(hoje.getDate()).padStart(2, "0")].join("-");
 $("#nascimento").min = "1920-01-01";
