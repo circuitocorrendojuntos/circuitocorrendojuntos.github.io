@@ -118,6 +118,13 @@ details{border-bottom:1px solid var(--linha)}details>p,details>div{padding:0 0 1
 #area{margin-top:40px}.ola{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 #ola{overflow-wrap:anywhere;min-width:0}#ola:focus{outline:0;box-shadow:none}
 
+input[readonly]{background:var(--nevoa)!important;border-color:transparent!important}
+
+/* Painel da organização */
+.pilha{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}.pilha h2{margin-top:28px}.filtros{grid-template-columns:2fr 1fr 1fr;margin:0}
+.resumo td:not(:first-child),.resumo th:not(:first-child){text-align:right}.resumo tr:last-child td{font-weight:800}
+.botao:disabled{opacity:.5;cursor:not-allowed}
+
 /* Vinheta: as setas da marca largam, o nome chega atrás, e a lei de incentivo fecha */
 html:has(.vinheta[open]){overflow:hidden}
 .vinheta{width:100%;height:100dvh;max-width:none;max-height:none;border-radius:0;margin:0;background:var(--petroleo);color:#fff;overflow:hidden;transition:opacity .35s}
@@ -162,7 +169,7 @@ footer{background:var(--petroleo);color:#fff;padding:56px 0 28px}
 }
 @media(max-width:720px){
   .dupla,.rodape,.busca,.faixa-fotos{grid-template-columns:1fr}
-  .galeria{grid-template-columns:1fr 1fr}
+  .filtros{grid-template-columns:1fr}.galeria{grid-template-columns:1fr 1fr}
   form fieldset{grid-template-columns:1fr}
   .barreiras div{grid-template-columns:1fr}
   .percurso{grid-template-columns:1fr;gap:36px;margin-top:40px}

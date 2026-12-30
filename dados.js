@@ -8,8 +8,8 @@ const DADOS = {
   ],
   // idadeMinima: A CONFIRMAR na Norma 12 da CBAt antes de abrir as inscrições.
   distancias: [
-    { km: 5, idadeMinima: 14, primeiroNumero: 5001 },
-    { km: 10, idadeMinima: 16, primeiroNumero: 1001 }
+    { km: 5, vagas: 900, idadeMinima: 14, primeiroNumero: 5001 },
+    { km: 10, vagas: 500, idadeMinima: 16, primeiroNumero: 1001 }
   ],
   // Fotos: arquivo, descrição, etapa e os números de peito que aparecem nela.
   fotos: [

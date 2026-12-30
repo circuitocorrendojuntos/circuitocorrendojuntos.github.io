@@ -113,13 +113,15 @@
   <section class="cabeca"><h1>Inscrições</h1><p>Gratuitas, para 5 km e 10 km. Primeiro faça seu cadastro. Com ele, você se inscreve e acompanha suas inscrições.</p></section>
   <section class="painel">
     <div class="miolo">
-      <p class="aviso" id="aviso-demo"><strong>Versão de demonstração.</strong> As inscrições ainda não estão abertas. Use dados fictícios: nada é enviado para a organização. Seu nome, seu e-mail e um resumo da inscrição ficam salvos só neste aparelho.</p>
+      <p class="aviso" id="aviso-demo"><strong>Versão de demonstração.</strong> As inscrições ainda não estão abertas. Use dados fictícios: nada é enviado para a organização. O que você preencher fica salvo só neste aparelho, sem o CPF completo.</p>
 
       <div id="conta">
         <div class="opcoes escolha" role="radiogroup" aria-label="Cadastro"><label><input type="radio" name="modo" value="novo" checked><span>Criar cadastro</span></label><label><input type="radio" name="modo" value="entrar"><span>Já tenho cadastro</span></label></div>
         <form id="cadastro" novalidate><fieldset><legend id="t-conta">Crie seu cadastro</legend>
           <div class="campo" id="campo-nome"><label for="c-nome">Nome completo</label><input id="c-nome" autocomplete="name" maxlength="80"></div>
           <div class="campo"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="email" maxlength="100" required></div>
+          <div class="campo" id="campo-cpf"><label for="c-cpf">CPF</label><input id="c-cpf" class="cpf" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="000.000.000-00" aria-describedby="a-ccpf"><p class="ajuda" id="a-ccpf">Na demonstração, invente 11 números.</p></div>
+          <div class="campo" id="campo-nasc"><label for="c-nasc">Data de nascimento</label><input id="c-nasc" type="date" autocomplete="bday" aria-describedby="a-nasc"><p class="ajuda" id="a-nasc">O cadastro é para maiores de 18 anos. Menores são inscritos pelo responsável.</p></div>
           <p class="ajuda inteiro">Nesta demonstração não há senha. Ela entra na versão final, com um sistema seguro.</p>
           <p class="inteiro erro-conta" id="erro-conta" role="alert"></p></fieldset>
           <button class="botao" type="submit" id="b-conta">Criar cadastro</button></form>
@@ -138,17 +140,22 @@
         <form id="form" novalidate>
           <div id="erros" class="erros" role="alert" tabindex="-1" hidden></div>
 
-          <fieldset><legend>Sua prova</legend>
+          <fieldset><legend>Quem vai participar</legend>
+            <div class="campo inteiro" role="radiogroup" aria-label="Quem vai participar"><div class="opcoes"><label><input type="radio" name="quem" id="quem" value="eu" checked><span>Eu</span></label><label><input type="radio" name="quem" value="menor"><span>Menor sob minha responsabilidade</span></label></div>
+            <p class="ajuda">É uma inscrição por CPF em cada etapa. Outros adultos precisam fazer o próprio cadastro.</p></div>
+          </fieldset>
+
+          <fieldset><legend>Prova</legend>
             <div class="campo inteiro"><label for="etapa">Etapa</label><select id="etapa" name="etapa" required></select></div>
             <div class="campo inteiro" role="radiogroup" aria-labelledby="l-dist"><span class="rotulo" id="l-dist">Distância</span><div class="opcoes" id="distancias"></div><p class="ajuda">A caminhada de 3 km faz parte do projeto, mas ainda não está neste formulário.</p></div>
           </fieldset>
 
-          <fieldset><legend>Seus dados</legend>
+          <fieldset><legend>Dados do participante</legend>
             <div class="campo inteiro"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" maxlength="80" required></div>
             <div class="campo"><label for="nascimento">Data de nascimento</label><input id="nascimento" name="nascimento" type="date" autocomplete="bday" required></div>
             <div class="campo"><span class="rotulo">Idade e faixa etária</span><output id="faixa" for="nascimento">Preencha a data de nascimento</output></div>
             <div class="campo"><label for="sexo">Sexo</label><select id="sexo" name="sexo" required aria-describedby="a-sexo"><option value="">Escolha</option><option>Feminino</option><option>Masculino</option></select><p class="ajuda" id="a-sexo">Exigido pela Confederação Brasileira de Atletismo.</p></div>
-            <div class="campo"><label for="documento">CPF ou RG</label><input id="documento" name="documento" maxlength="20" autocomplete="off" required aria-describedby="a-doc"><p class="ajuda" id="a-doc">Na demonstração, digite 000. Este campo não é salvo.</p></div>
+            <div class="campo"><label for="cpf">CPF do participante</label><input id="cpf" name="cpf" class="cpf" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="000.000.000-00" required aria-describedby="a-cpf"><p class="ajuda" id="a-cpf">Obrigatório também para menores. Quem não tem CPF deve falar com a organização por e-mail antes de se inscrever.</p></div>
             <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="100" required></div>
             <div class="campo"><label for="celular">Celular com DDD</label><input id="celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="16" placeholder="(41) 90000-0000" required></div>
             <div class="campo"><label for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2" maxlength="60" required></div>
@@ -156,10 +163,14 @@
           </fieldset>
 
           <fieldset id="responsavel" hidden disabled><legend>Responsável legal</legend>
-            <p class="inteiro">Quem tem menos de 18 anos precisa da autorização de um responsável.</p>
-            <div class="campo"><label for="resp-nome">Nome do responsável</label><input id="resp-nome" name="respNome" maxlength="80" required></div>
-            <div class="campo"><label for="resp-cel">Celular do responsável</label><input id="resp-cel" name="respCelular" type="tel" inputmode="tel" maxlength="16" required></div>
-            <label class="marcar inteiro"><input type="checkbox" name="respAutoriza" id="resp-autoriza" required><span>Sou responsável legal por esta pessoa e autorizo a participação dela e o uso da imagem dela, conforme o aceite de fotos e vídeos abaixo.</span></label>
+            <p class="inteiro" id="resp-texto"></p>
+            <div class="campo"><label for="vinculo">Seu vínculo com o menor</label><select id="vinculo" name="vinculo" required><option value="">Escolha</option><option>Mãe ou pai</option><option>Tutor ou guardião legal</option></select></div>
+            <label class="marcar inteiro"><input type="checkbox" name="respAutoriza" id="resp-autoriza" required><span>Sou responsável legal por este menor e autorizo a participação e o uso da imagem dele, conforme o aceite de fotos e vídeos abaixo.</span></label>
+          </fieldset>
+
+          <fieldset><legend>Sobre a participação</legend>
+            <div class="campo inteiro" role="radiogroup" aria-labelledby="l-est"><span class="rotulo" id="l-est">Esta é a primeira corrida de rua do participante?</span><div class="opcoes"><label><input type="radio" name="estreante" id="estreante" value="Sim" required><span>Sim</span></label><label><input type="radio" name="estreante" value="Não" required><span>Não</span></label></div></div>
+            <div class="campo inteiro"><label for="vaga">O participante faz parte de um grupo com vaga reservada?</label><select id="vaga" name="vaga" required><option value="">Escolha</option><option>Público geral</option><option>CadÚnico ou comunidade vulnerável</option><option>Pessoa com deficiência ou idosa</option></select></div>
           </fieldset>
 
           <fieldset><legend>Segurança e acessibilidade</legend>
@@ -253,10 +264,31 @@
         <details><summary>Quanto custa participar?</summary><p>Nada. Inscrição, kit, hidratação e treinos são gratuitos.</p></details>
         <details><summary>Qual é a idade mínima?</summary><p id="idade-min"></p></details>
         <details><summary>Como funcionam as vagas reservadas?</summary><p>Metade das vagas é reservada, com prioridade, a famílias no CadÚnico e comunidades vulneráveis. Outros 10% são para pessoas com deficiência e pessoas idosas. As vagas reservadas que não forem preenchidas até 15 dias antes da prova abrem ao público geral.</p></details>
+        <details><summary>Posso inscrever outra pessoa?</summary><p>Só menores de 18 anos sob sua responsabilidade legal. Cada adulto faz o próprio cadastro. É aceita uma inscrição por CPF em cada etapa.</p></details>
+        <details><summary>O menor não tem CPF. O que faço?</summary><p>Fale com a organização por e-mail antes de se inscrever. O endereço será publicado aqui quando a entidade responsável for definida.</p></details>
         <details><summary>Posso me inscrever sem autorizar fotos?</summary><p>Não. O evento é fotografado e filmado, e não é possível separar quem aparece nas imagens. Por isso, o aceite faz parte da inscrição. Se quiser a retirada de uma foto sua, você pode pedir à organização depois da prova.</p></details>
         <details><summary>Como meus dados serão usados?</summary><p>Para inscrição, segurança, seguro, resultados e prestação de contas, conforme a Lei Geral de Proteção de Dados. Nesta demonstração, nenhum dado sai do seu aparelho.</p></details>
         <details><summary>Com quem eu falo?</summary><p>O contato será publicado aqui quando a entidade responsável pelo projeto for definida.</p></details>
       </div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ORGANIZAÇÃO ===================== -->
+<div class="pagina" id="p-organizacao" hidden>
+  <section class="cabeca"><h1>Painel da organização</h1><p>Acompanhe as inscrições e baixe os relatórios.</p></section>
+  <section class="painel">
+    <div class="miolo pilha">
+      <p class="aviso"><strong>Versão de demonstração.</strong> O painel mostra só as inscrições feitas neste aparelho e abre sem senha. Na versão final, só a organização entra, com senha, e vê as inscrições de todos.</p>
+      <div class="acoes"><button type="button" class="botao claro" id="exemplos"></button></div>
+      <h2>Resumo por etapa</h2>
+      <div class="rolar" tabindex="0" role="region" aria-label="Resumo por etapa"><table class="resumo" id="tab-resumo"><thead></thead><tbody></tbody></table></div>
+      <h2>Inscritos</h2>
+      <div class="busca filtros"><div class="campo"><label for="f-nome">Nome ou número</label><input id="f-nome" autocomplete="off"></div><div class="campo"><label for="f-etapa">Etapa</label><select id="f-etapa"><option value="">Todas</option></select></div><div class="campo"><label for="f-km">Distância</label><select id="f-km"><option value="">Todas</option></select></div></div>
+      <p id="f-result" role="status"></p>
+      <div class="rolar" id="rolar-org" tabindex="0" role="region" aria-label="Lista de inscritos"><table id="tab-org"><thead></thead><tbody></tbody></table></div>
+      <div class="acoes"><button type="button" class="botao" id="rel-lista">Baixar lista de inscritos</button><button type="button" class="botao claro" id="rel-resumo">Baixar resumo por etapa</button><button type="button" class="botao claro" id="rel-camisetas">Baixar camisetas por tamanho</button></div>
+      <p class="ajuda">A lista baixada segue os filtros acima. Os arquivos abrem no Excel.</p>
     </div>
   </section>
 </div>
@@ -267,7 +299,7 @@
     <div><p class="grande">Lei de Incentivo ao Esporte</p><p id="situacao">Projeto em preparação, a ser apresentado ao Ministério do Esporte pela Lei de Incentivo ao Esporte (Lei Complementar nº 222/2025). Ainda não foi aprovado.</p></div>
     <div class="selos" id="selos"><p>Espaço do selo da Lei de Incentivo ao Esporte</p><p>Espaço da marca do Ministério do Esporte e do Governo Federal</p></div>
   </div>
-  <div class="miolo fim"><p>Circuito Correndo Juntos. Fotos ilustrativas: Unsplash.</p><button type="button" class="link" id="rever">Rever abertura</button><button type="button" class="link" id="pausar">Pausar vídeo de fundo</button></div>
+  <div class="miolo fim"><p>Circuito Correndo Juntos. Fotos ilustrativas: Unsplash.</p><a class="link" href="#organizacao">Painel da organização</a><button type="button" class="link" id="rever">Rever abertura</button><button type="button" class="link" id="pausar">Pausar vídeo de fundo</button></div>
 </footer>
 <script src="dados.js"></script><script src="app.js"></script>
 </body></html>
