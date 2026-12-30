@@ -78,7 +78,7 @@ $$('input[type=tel]').forEach(c => c.addEventListener("blur", () => {
   const n = c.value.replace(/\D/g, ""); if (n.length === 10 || n.length === 11) c.value = `(${n.slice(0, 2)}) ${n.slice(2, -4)}-${n.slice(-4)}`;
 }));
 
-const MSG = { etapa: "Escolha a etapa.", distancia: "Escolha a distância.", nome: "Escreva seu nome completo.", nascimento: "Preencha uma data de nascimento válida.", sexo: "Escolha o sexo.", documento: "Preencha o CPF ou RG.", email: "Escreva um e-mail válido, como nome@exemplo.com.", celular: "Escreva o celular com DDD.", cidade: "Escreva sua cidade.", camiseta: "Escolha o tamanho da camiseta.", respNome: "Escreva o nome do responsável.", respCelular: "Escreva o celular do responsável com DDD.", respAutoriza: "O responsável precisa autorizar a participação.", emergNome: "Escreva o nome do contato de emergência.", emergCelular: "Escreva o celular do contato de emergência com DDD.", termo: "Leia e aceite o termo de participação.", antidopagem: "Confirme a declaração antidopagem.", imagem: "Responda se autoriza a divulgação das fotos." };
+const MSG = { etapa: "Escolha a etapa.", distancia: "Escolha a distância.", nome: "Escreva seu nome completo.", nascimento: "Preencha uma data de nascimento válida.", sexo: "Escolha o sexo.", documento: "Preencha o CPF ou RG.", email: "Escreva um e-mail válido, como nome@exemplo.com.", celular: "Escreva o celular com DDD.", cidade: "Escreva sua cidade.", camiseta: "Escolha o tamanho da camiseta.", respNome: "Escreva o nome do responsável.", respCelular: "Escreva o celular do responsável com DDD.", respAutoriza: "O responsável precisa autorizar a participação.", emergNome: "Escreva o nome do contato de emergência.", emergCelular: "Escreva o celular do contato de emergência com DDD.", termo: "Leia e aceite o termo de participação.", antidopagem: "Confirme a declaração antidopagem.", imagem: "Para se inscrever, é preciso aceitar o uso de fotos e vídeos do evento." };
 function validar() {
   const erros = [], vistos = new Set();
   for (const c of form.elements) {
@@ -120,7 +120,7 @@ function mostrarRegistros() {
 mostrarRegistros();
 $("#baixar").onclick = () => {
   const cel = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
-  const linhas = [["Número", "Nome", "Distância", "Faixa etária", "Etapa", "Autoriza fotos"], ...ler().map(r => [r.numero, r.nome, r.km + " km", r.faixa, nomeEtapa(r.etapa), r.imagem])];
+  const linhas = [["Número", "Nome", "Distância", "Faixa etária", "Etapa", "Aceite de fotos"], ...ler().map(r => [r.numero, r.nome, r.km + " km", r.faixa, nomeEtapa(r.etapa), r.imagem])];
   const url = URL.createObjectURL(new Blob(["\ufeff" + linhas.map(l => l.map(cel).join(";")).join("\r\n")], { type: "text/csv" }));
   el("a", { href: url, download: "inscricoes-demonstracao.csv" }).click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 };

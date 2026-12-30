@@ -119,7 +119,7 @@
             <p class="inteiro">Quem tem menos de 18 anos precisa da autorização de um responsável.</p>
             <div class="campo"><label for="resp-nome">Nome do responsável</label><input id="resp-nome" name="respNome" maxlength="80" required></div>
             <div class="campo"><label for="resp-cel">Celular do responsável</label><input id="resp-cel" name="respCelular" type="tel" inputmode="tel" maxlength="16" required></div>
-            <label class="marcar inteiro"><input type="checkbox" name="respAutoriza" id="resp-autoriza" required><span>Sou responsável legal por esta pessoa e autorizo a participação dela.</span></label>
+            <label class="marcar inteiro"><input type="checkbox" name="respAutoriza" id="resp-autoriza" required><span>Sou responsável legal por esta pessoa e autorizo a participação dela e o uso da imagem dela, conforme o aceite de fotos e vídeos abaixo.</span></label>
           </fieldset>
 
           <fieldset><legend>Segurança e acessibilidade</legend>
@@ -142,11 +142,8 @@
               </ol></div></details>
             <label class="marcar inteiro"><input type="checkbox" id="termo" name="termo" required><span>Li e aceito o termo de participação.</span></label>
             <label class="marcar inteiro"><input type="checkbox" id="antidopagem" name="antidopagem" required><span>Declaro que não cumpro suspensão por violação das regras antidopagem.</span></label>
-            <div class="campo inteiro" role="radiogroup" aria-labelledby="l-img" aria-describedby="a-img">
-              <span class="rotulo" id="l-img">Você autoriza a organização a divulgar fotos e vídeos em que você aparece, nas redes sociais e nos sites do evento?</span>
-              <div class="opcoes"><label><input type="radio" name="imagem" id="imagem-sim" value="Sim" required><span>Sim, autorizo</span></label><label><input type="radio" name="imagem" value="Não" required><span>Não autorizo</span></label></div>
-              <p class="ajuda" id="a-img">A resposta não muda sua inscrição. A autorização é gratuita e pode ser retirada depois.</p>
-            </div>
+            <label class="marcar inteiro"><input type="checkbox" id="imagem" name="imagem" value="Sim" required aria-describedby="a-img"><span>Estou ciente e de acordo que a organização pode me fotografar e filmar durante o evento e divulgar essas imagens, sem pagamento, nas redes sociais, nos sites e nos materiais do evento e na prestação de contas do projeto.</span></label>
+            <p class="ajuda inteiro" id="a-img">O aceite é obrigatório para concluir a inscrição, porque não é possível separar quem aparece nas fotos da prova. Depois do evento, você pode pedir à organização a retirada de uma foto sua.</p>
           </fieldset>
           <button class="botao" type="submit">Confirmar inscrição</button>
         </form>
@@ -165,7 +162,7 @@
 
       <div id="registros" hidden>
         <h2>Inscrições salvas neste aparelho</h2>
-        <div class="rolar" tabindex="0" role="region" aria-label="Tabela de inscrições"><table id="tab-reg"><thead><tr><th scope="col">Número</th><th scope="col">Nome</th><th scope="col">Distância</th><th scope="col">Faixa etária</th><th scope="col">Etapa</th><th scope="col">Divulgação de fotos</th></tr></thead><tbody></tbody></table></div>
+        <div class="rolar" tabindex="0" role="region" aria-label="Tabela de inscrições"><table id="tab-reg"><thead><tr><th scope="col">Número</th><th scope="col">Nome</th><th scope="col">Distância</th><th scope="col">Faixa etária</th><th scope="col">Etapa</th><th scope="col">Aceite de fotos</th></tr></thead><tbody></tbody></table></div>
         <div class="acoes"><button class="botao claro" id="baixar" type="button">Baixar planilha</button><button class="botao claro" id="apagar" type="button">Apagar inscrições deste aparelho</button></div>
       </div>
     </div>
@@ -220,7 +217,7 @@
         <details><summary>Quanto custa participar?</summary><p>Nada. Inscrição, kit, hidratação e treinos são gratuitos.</p></details>
         <details><summary>Qual é a idade mínima?</summary><p id="idade-min"></p></details>
         <details><summary>Como funcionam as vagas reservadas?</summary><p>Metade das vagas é reservada, com prioridade, a famílias no CadÚnico e comunidades vulneráveis. Outros 10% são para pessoas com deficiência e pessoas idosas. As vagas reservadas que não forem preenchidas até 15 dias antes da prova abrem ao público geral.</p></details>
-        <details><summary>Não autorizei a divulgação da minha foto. Posso correr?</summary><p>Pode. A autorização de imagem é separada da inscrição.</p></details>
+        <details><summary>Posso me inscrever sem autorizar fotos?</summary><p>Não. O evento é fotografado e filmado, e não é possível separar quem aparece nas imagens. Por isso, o aceite faz parte da inscrição. Se quiser a retirada de uma foto sua, você pode pedir à organização depois da prova.</p></details>
         <details><summary>Como meus dados serão usados?</summary><p>Para inscrição, segurança, seguro, resultados e prestação de contas, conforme a Lei Geral de Proteção de Dados. Nesta demonstração, nenhum dado sai do seu aparelho.</p></details>
         <details><summary>Com quem eu falo?</summary><p>O contato será publicado aqui quando a entidade responsável pelo projeto for definida.</p></details>
       </div></div>
