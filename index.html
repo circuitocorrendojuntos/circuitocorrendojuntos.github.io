@@ -14,6 +14,26 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<dialog id="vinheta" class="vinheta" aria-label="Abertura do site">
+  <div class="v-centro">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h5l7 8-7 8H3l7-8z"/><path d="M12 4h5l7 8-7 8h-5l7-8z"/></svg>
+    <p class="v-nome"><span>Circuito</span> <span>Correndo</span> <span>Juntos</span></p>
+    <p class="v-lema">Corrida e caminhada por qualidade de vida</p>
+    <div class="v-lei"><p>Projeto em preparação para a Lei de Incentivo ao Esporte</p><p class="v-marca">Espaço da marca do Ministério do Esporte</p></div>
+  </div>
+  <button type="button" class="botao vazado" id="v-pular">Pular abertura</button>
+</dialog>
+<script>
+// A abertura aparece uma vez por visita e não aparece para quem pediu menos movimento no aparelho.
+(() => {
+  const v = document.getElementById("vinheta"); let t;
+  window.abrirVinheta = () => { v.classList.remove("saindo"); v.showModal(); clearTimeout(t); t = setTimeout(sair, 5500); };
+  function sair() { clearTimeout(t); v.classList.add("saindo"); t = setTimeout(() => v.close(), 350); }
+  v.onclick = sair; v.addEventListener("close", () => clearTimeout(t));
+  let vista = false; try { vista = sessionStorage.getItem("vinheta"); sessionStorage.setItem("vinheta", "1"); } catch {}
+  if (!vista && !matchMedia("(prefers-reduced-motion: reduce)").matches) abrirVinheta();
+})();
+</script>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
 <div class="fundo" aria-hidden="true">
@@ -90,10 +110,30 @@
 
 <!-- ===================== INSCRIÇÕES ===================== -->
 <div class="pagina" id="p-inscricoes">
-  <section class="cabeca"><h1>Inscrições</h1><p>Gratuitas, para 5 km e 10 km. Enquanto você preenche, seu número de peito vai sendo montado.</p></section>
+  <section class="cabeca"><h1>Inscrições</h1><p>Gratuitas, para 5 km e 10 km. Primeiro faça seu cadastro. Com ele, você se inscreve e acompanha suas inscrições.</p></section>
   <section class="painel">
     <div class="miolo">
-      <p class="aviso" id="aviso-demo"><strong>Versão de demonstração.</strong> As inscrições ainda não estão abertas. Use dados fictícios: nada é enviado para a organização, e só um resumo fica salvo neste aparelho.</p>
+      <p class="aviso" id="aviso-demo"><strong>Versão de demonstração.</strong> As inscrições ainda não estão abertas. Use dados fictícios: nada é enviado para a organização. Seu nome, seu e-mail e um resumo da inscrição ficam salvos só neste aparelho.</p>
+
+      <div id="conta">
+        <div class="opcoes escolha" role="radiogroup" aria-label="Cadastro"><label><input type="radio" name="modo" value="novo" checked><span>Criar cadastro</span></label><label><input type="radio" name="modo" value="entrar"><span>Já tenho cadastro</span></label></div>
+        <form id="cadastro" novalidate><fieldset><legend id="t-conta">Crie seu cadastro</legend>
+          <div class="campo" id="campo-nome"><label for="c-nome">Nome completo</label><input id="c-nome" autocomplete="name" maxlength="80"></div>
+          <div class="campo"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="email" maxlength="100" required></div>
+          <p class="ajuda inteiro">Nesta demonstração não há senha. Ela entra na versão final, com um sistema seguro.</p>
+          <p class="inteiro erro-conta" id="erro-conta" role="alert"></p></fieldset>
+          <button class="botao" type="submit" id="b-conta">Criar cadastro</button></form>
+      </div>
+
+      <div id="area" hidden>
+      <div class="ola"><p class="grande" id="ola" tabindex="-1"></p><button type="button" class="botao claro" id="sair">Sair</button></div>
+      <div id="registros">
+        <h2>Minhas inscrições</h2>
+        <p id="sem-reg">Você ainda não tem inscrições. Preencha o formulário abaixo para fazer a primeira.</p>
+        <div class="rolar" id="com-reg" tabindex="0" role="region" aria-label="Minhas inscrições"><table id="tab-reg"><thead><tr><th scope="col">Etapa</th><th scope="col">Situação</th><th scope="col">Número</th><th scope="col">Nome</th><th scope="col">Distância</th><th scope="col">Faixa etária</th><th scope="col">Aceite de fotos</th></tr></thead><tbody></tbody></table></div>
+        <div class="acoes"><button class="botao claro" id="baixar" type="button">Baixar planilha</button><button class="botao claro" id="apagar" type="button">Apagar cadastros e inscrições deste aparelho</button></div>
+      </div>
+      <h2>Nova inscrição</h2>
       <div class="inscricao">
         <form id="form" novalidate>
           <div id="erros" class="erros" role="alert" tabindex="-1" hidden></div>
@@ -159,12 +199,8 @@
           <div id="recibo" role="status" tabindex="-1"></div>
         </aside>
       </div>
-
-      <div id="registros" hidden>
-        <h2>Inscrições salvas neste aparelho</h2>
-        <div class="rolar" tabindex="0" role="region" aria-label="Tabela de inscrições"><table id="tab-reg"><thead><tr><th scope="col">Número</th><th scope="col">Nome</th><th scope="col">Distância</th><th scope="col">Faixa etária</th><th scope="col">Etapa</th><th scope="col">Aceite de fotos</th></tr></thead><tbody></tbody></table></div>
-        <div class="acoes"><button class="botao claro" id="baixar" type="button">Baixar planilha</button><button class="botao claro" id="apagar" type="button">Apagar inscrições deste aparelho</button></div>
       </div>
+
     </div>
   </section>
 </div>
@@ -231,7 +267,7 @@
     <div><p class="grande">Lei de Incentivo ao Esporte</p><p id="situacao">Projeto em preparação, a ser apresentado ao Ministério do Esporte pela Lei de Incentivo ao Esporte (Lei Complementar nº 222/2025). Ainda não foi aprovado.</p></div>
     <div class="selos" id="selos"><p>Espaço do selo da Lei de Incentivo ao Esporte</p><p>Espaço da marca do Ministério do Esporte e do Governo Federal</p></div>
   </div>
-  <div class="miolo fim"><p>Circuito Correndo Juntos. Fotos ilustrativas: Unsplash.</p><button type="button" class="link" id="pausar">Pausar vídeo de fundo</button></div>
+  <div class="miolo fim"><p>Circuito Correndo Juntos. Fotos ilustrativas: Unsplash.</p><button type="button" class="link" id="rever">Rever abertura</button><button type="button" class="link" id="pausar">Pausar vídeo de fundo</button></div>
 </footer>
 <script src="dados.js"></script><script src="app.js"></script>
 </body></html>

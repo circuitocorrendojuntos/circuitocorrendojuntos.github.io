@@ -110,7 +110,28 @@ details{border-bottom:1px solid var(--linha)}details>p,details>div{padding:0 0 1
 .peito-pe{display:flex;justify-content:space-between;gap:12px;padding:16px 36px 24px;font-size:.95rem;text-align:left}.peito-pe span:last-child{text-align:right}
 #recibo{margin-top:30px;display:grid;gap:8px}#recibo h2{font-size:1.4rem}
 @keyframes carimbo{from{transform:scale(1.5);opacity:0}}
-#registros{margin-top:32px;padding-top:44px;border-top:1px solid var(--linha);display:grid;gap:22px}
+#registros{margin:32px 0 56px;padding:36px 0 44px;border-block:1px solid var(--linha);display:grid;gap:22px}
+
+/* Cadastro */
+#conta{max-width:760px;margin-top:40px}.escolha{margin-bottom:36px}#conta form fieldset{margin-bottom:24px}
+.erro-conta{color:#b3261e;font-weight:600}.erro-conta:empty{display:none}
+#area{margin-top:40px}.ola{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+#ola{overflow-wrap:anywhere;min-width:0}#ola:focus{outline:0;box-shadow:none}
+
+/* Vinheta: as setas da marca largam, o nome chega atrás, e a lei de incentivo fecha */
+html:has(.vinheta[open]){overflow:hidden}
+.vinheta{width:100%;height:100dvh;max-width:none;max-height:none;border-radius:0;margin:0;background:var(--petroleo);color:#fff;overflow:hidden;transition:opacity .35s}
+.vinheta[open]{display:grid;place-items:center}.vinheta.saindo{opacity:0}.vinheta::backdrop{background:var(--petroleo)}
+.vinheta .v-centro{display:block;padding:24px;width:min(1000px,100%)}
+.vinheta svg{width:clamp(72px,11vw,132px);fill:var(--amarelo);display:block;margin-left:-.5%;overflow:visible}
+.vinheta path{animation:largada .7s cubic-bezier(.15,.8,.25,1) both}.vinheta path:first-child{animation-delay:.12s}
+.v-nome{font-size:clamp(2.7rem,10vw,7.200rem);font-stretch:125%;font-weight:900;line-height:.95;letter-spacing:-.035em;margin:20px 0}
+.v-nome span{display:block;width:max-content;animation:largada .7s cubic-bezier(.15,.8,.25,1) .5s both}.v-nome span:nth-child(2){animation-delay:.65s}.v-nome span:nth-child(3){animation-delay:.8s}
+.v-lema{font-size:clamp(1.15rem,2.400vw,1.8rem);font-weight:700;color:var(--amarelo);animation:surge .5s 1.5s both}
+.vinheta .v-lei{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:0;margin-top:clamp(28px,6vh,60px);animation:surge .5s 2.400s both}
+.v-lei p{flex:0 1 270px}.v-lei .v-marca{border:1.5px dashed #7fa3aa;border-radius:4px;padding:18px;text-align:center}
+#v-pular{position:absolute;right:24px;bottom:max(24px,env(safe-area-inset-bottom))}
+@keyframes largada{from{transform:translateX(-110vw)}}@keyframes surge{from{opacity:0}}
 .rolar{overflow-x:auto}.rolar td,.rolar th{white-space:nowrap}
 
 /* Fotos */

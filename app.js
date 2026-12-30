@@ -102,29 +102,64 @@ form.addEventListener("submit", ev => {
   }
   const lista = ler(), km = Number(form.distancia.value), d = DADOS.distancias.find(x => x.km === km);
   const numero = Math.max(d.primeiroNumero - 1, ...lista.filter(x => x.km === km).map(x => x.numero)) + 1;
-  // Só o resumo é guardado: documento, contatos e data de nascimento não são salvos.
-  lista.push({ numero, nome: form.nome.value.trim(), km, faixa: faixa(idades().ano), etapa: form.etapa.value, imagem: form.imagem.value });
+  // Só o resumo é guardado: documento, celulares e data de nascimento não são salvos.
+  lista.push({ conta: conta().email, numero, nome: form.nome.value.trim(), km, faixa: faixa(idades().ano), etapa: form.etapa.value, imagem: form.imagem.value });
   const salvo = gravar(lista);
   $("#pt-num").textContent = numero; $("#peito").classList.add("pronto"); 
   $("#recibo").replaceChildren(el("h2", { textContent: "Inscrição confirmada" }),
     el("p", { textContent: `Número ${numero}, ${km} km em ${nomeEtapa(form.etapa.value)}. Esta é uma demonstração: a inscrição não vale para o evento.` }),
     ...(salvo ? [] : [el("p", { textContent: "Este navegador não permitiu salvar o resumo no aparelho." })]));
   form.reset(); $("#faixa").textContent = "Preencha a data de nascimento"; $("#responsavel").hidden = $("#responsavel").disabled = true;
-  confirmado = true; mostrarRegistros();
+  confirmado = true; preencher(); mostrarRegistros();
   $("#peito").scrollIntoView({ block: "center" }); $("#recibo").focus({ preventScroll: true });
 });
-function mostrarRegistros() {
-  const l = ler(); $("#registros").hidden = !l.length;
-  $("#tab-reg tbody").replaceChildren(...l.map(r => el("tr", {}, ...[r.numero, r.nome, r.km + " km", r.faixa, nomeEtapa(r.etapa), r.imagem].map(v => el("td", { textContent: v })))));
+/* ---------- Cadastro (demonstração, só neste aparelho e sem senha) ---------- */
+const CONTAS = CHAVE + "-contas", ATUAL = CHAVE + "-atual";
+let atual = ""; try { atual = localStorage.getItem(ATUAL) || ""; } catch {}
+let contas = []; try { contas = JSON.parse(localStorage.getItem(CONTAS)) || []; } catch {}
+const conta = () => contas.find(c => c.email === atual);
+const minhas = () => ler().filter(r => r.conta === atual);
+const linha = r => [nomeEtapa(r.etapa), "Confirmada", r.numero, r.nome, r.km + " km", r.faixa, r.imagem];
+function guardarConta() { try { localStorage.setItem(CONTAS, JSON.stringify(contas)); localStorage.setItem(ATUAL, atual); } catch {} }
+function preencher() { const c = conta(); if (c) { form.nome.value = c.nome; form.email.value = c.email; } }
+function mostrarConta() {
+  const c = conta(); $("#conta").hidden = !!c; $("#area").hidden = !c;
+  if (c) { $("#ola").textContent = `Olá, ${c.nome.split(/\s+/)[0]}. Você entrou com ${c.email}.`; form.reset(); preencher(); atualizar(); mostrarRegistros(); }
 }
-mostrarRegistros();
+const novo = () => $("[name=modo]:checked").value === "novo";
+function modo() {
+  $("#campo-nome").hidden = !novo(); $("#erro-conta").textContent = "";
+  $("#t-conta").textContent = novo() ? "Crie seu cadastro" : "Entre com seu e-mail";
+  $("#b-conta").textContent = novo() ? "Criar cadastro" : "Entrar";
+  $$("#cadastro input").forEach(c => c.removeAttribute("aria-invalid"));
+}
+$$("[name=modo]").forEach(r => { r.onchange = modo; }); modo();
+$("#cadastro").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const n = $("#c-nome"), e = $("#c-email"), nome = n.value.trim(), email = e.value.trim().toLowerCase(), existe = contas.some(c => c.email === email);
+  const erro = novo() && nome.split(/\s+/).length < 2 ? [n, "Escreva seu nome completo."]
+    : !email || !e.validity.valid ? [e, "Escreva um e-mail válido, como nome@exemplo.com."]
+    : novo() && existe ? [e, "Este e-mail já tem cadastro. Escolha “Já tenho cadastro”."]
+    : !novo() && !existe ? [e, "Não há cadastro com este e-mail neste aparelho. Escolha “Criar cadastro”."] : null;
+  [n, e].forEach(c => c.removeAttribute("aria-invalid")); $("#erro-conta").textContent = erro ? erro[1] : "";
+  if (erro) { erro[0].setAttribute("aria-invalid", "true"); erro[0].focus(); return; }
+  if (novo()) contas.push({ nome, email });
+  atual = email; guardarConta(); ev.target.reset(); mostrarConta(); $("#ola").focus({ preventScroll: true }); $("#area").scrollIntoView({ block: "start" });
+});
+$("#sair").onclick = () => { atual = ""; guardarConta(); mostrarConta(); $("[name=modo]:checked").focus(); };
+$("#rever").onclick = () => abrirVinheta();
+function mostrarRegistros() {
+  const l = minhas(); $("#sem-reg").hidden = l.length > 0; $("#com-reg").hidden = $("#baixar").hidden = !l.length;
+  $("#tab-reg tbody").replaceChildren(...l.map(r => el("tr", {}, ...linha(r).map(v => el("td", { textContent: v })))));
+}
+mostrarConta();
 $("#baixar").onclick = () => {
   const cel = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
-  const linhas = [["Número", "Nome", "Distância", "Faixa etária", "Etapa", "Aceite de fotos"], ...ler().map(r => [r.numero, r.nome, r.km + " km", r.faixa, nomeEtapa(r.etapa), r.imagem])];
+  const linhas = [["Etapa", "Situação", "Número", "Nome", "Distância", "Faixa etária", "Aceite de fotos"], ...minhas().map(linha)];
   const url = URL.createObjectURL(new Blob(["\ufeff" + linhas.map(l => l.map(cel).join(";")).join("\r\n")], { type: "text/csv" }));
   el("a", { href: url, download: "inscricoes-demonstracao.csv" }).click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
-$("#apagar").onclick = () => { if (confirm("Apagar todas as inscrições salvas neste aparelho?")) { try { localStorage.removeItem(CHAVE); } catch {} atualizar(); mostrarRegistros(); } };
+$("#apagar").onclick = () => { if (confirm("Apagar todos os cadastros e inscrições salvos neste aparelho?")) { try { [CHAVE, CONTAS, ATUAL].forEach(k => localStorage.removeItem(k)); } catch {} contas = []; atual = ""; mostrarConta(); $("[name=modo]:checked").focus(); } };
 
 /* ---------- Fotos ---------- */
 const dlg = $("#foto");
